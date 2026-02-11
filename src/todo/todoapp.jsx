@@ -1,11 +1,20 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import './todoapp.css'
 import { MdDelete } from 'react-icons/md'
 
 const TodoApp = () => {
-  const [todos, setTodos] = useState([])
+  // Load initial todos from localStorage or return an empty array
+  const [todos, setTodos] = useState(() => {
+    const savedTodos = localStorage.getItem('todos')
+    return savedTodos ? JSON.parse(savedTodos) : []
+  })
   const [input, setInput] = useState('')
   const [filter, setFilter] = useState('all') // all | completed | pending
+
+  // Save todos to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('todos', JSON.stringify(todos))
+  }, [todos])
 
   const handleAddTodo = (e) => {
     e.preventDefault()
